@@ -10,7 +10,10 @@ C:\Users\Admin\Documents\SPECIAL\demo\src\main\java\com\aplikasi_pengelolaan_dan
 C:\Users\Admin\Documents\SPECIAL\demo\src\main\java\com\aplikasi_pengelolaan_dan_pencatatan\model\OrderStatus.java
 C:\Users\Admin\Documents\SPECIAL\demo\src\main\java\com\aplikasi_pengelolaan_dan_pencatatan\model\Product.java
 C:\Users\Admin\Documents\SPECIAL\demo\src\main\java\com\aplikasi_pengelolaan_dan_pencatatan\model\StockMovement.java
+C:\Users\Admin\Documents\SPECIAL\demo\src\main\java\com\aplikasi_pengelolaan_dan_pencatatan\OrderCreateController.java
+C:\Users\Admin\Documents\SPECIAL\demo\src\main\java\com\aplikasi_pengelolaan_dan_pencatatan\PaymentConfirmationController.java
 C:\Users\Admin\Documents\SPECIAL\demo\src\main\java\com\aplikasi_pengelolaan_dan_pencatatan\PrimaryController.java
+C:\Users\Admin\Documents\SPECIAL\demo\src\main\java\com\aplikasi_pengelolaan_dan_pencatatan\ReportController.java
 C:\Users\Admin\Documents\SPECIAL\demo\src\main\java\com\aplikasi_pengelolaan_dan_pencatatan\repository\OrderRepository.java
 C:\Users\Admin\Documents\SPECIAL\demo\src\main\java\com\aplikasi_pengelolaan_dan_pencatatan\repository\ProductRepository.java
 C:\Users\Admin\Documents\SPECIAL\demo\src\main\java\com\aplikasi_pengelolaan_dan_pencatatan\repository\StockMovementRepository.java
@@ -20,5 +23,6 @@ C:\Users\Admin\Documents\SPECIAL\demo\src\main\java\com\aplikasi_pengelolaan_dan
 C:\Users\Admin\Documents\SPECIAL\demo\src\main\java\com\aplikasi_pengelolaan_dan_pencatatan\service\PaymentService.java
 C:\Users\Admin\Documents\SPECIAL\demo\src\main\java\com\aplikasi_pengelolaan_dan_pencatatan\service\ProductService.java
 C:\Users\Admin\Documents\SPECIAL\demo\src\main\java\com\aplikasi_pengelolaan_dan_pencatatan\service\StockMovementService.java
+C:\Users\Admin\Documents\SPECIAL\demo\src\main\java\com\aplikasi_pengelolaan_dan_pencatatan\StockInController.java
 C:\Users\Admin\Documents\SPECIAL\demo\src\main\java\com\aplikasi_pengelolaan_dan_pencatatan\util\IndonesianFormat.java
 C:\Users\Admin\Documents\SPECIAL\demo\src\main\java\module-info.java

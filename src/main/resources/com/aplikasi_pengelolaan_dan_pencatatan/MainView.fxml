@@ -3,6 +3,7 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
@@ -26,9 +27,11 @@
                                     <children>
                                         <StackPane styleClass="brand-icon">
                                             <children>
-                                                <ImageView fitHeight="21.0" fitWidth="21.0"
-                                                           image="@icons/store.png"
-                                                           preserveRatio="true"/>
+                                                <ImageView fitHeight="21.0" fitWidth="21.0" preserveRatio="true">
+                                                    <image>
+                                                        <Image url="@icons/store.png"/>
+                                                    </image>
+                                                </ImageView>
                                             </children>
                                         </StackPane>
                                         <Label text="Kelola Toko" styleClass="brand-title"/>
@@ -47,8 +50,11 @@
                                     <graphic>
                                         <HBox alignment="CENTER_LEFT" spacing="8.0" maxWidth="Infinity">
                                             <children>
-                                                <ImageView fitHeight="16.0" fitWidth="16.0"
-                                                           image="@icons/home.png" preserveRatio="true"/>
+                                                <ImageView fitHeight="16.0" fitWidth="16.0" preserveRatio="true">
+                                                    <image>
+                                                        <Image url="@icons/home.png"/>
+                                                    </image>
+                                                </ImageView>
                                                 <Label text="Ringkasan" maxWidth="Infinity"
                                                        HBox.hgrow="ALWAYS" styleClass="nav-label"/>
                                             </children>
@@ -62,8 +68,11 @@
                                     <graphic>
                                         <HBox alignment="CENTER_LEFT" spacing="8.0" maxWidth="Infinity">
                                             <children>
-                                                <ImageView fitHeight="16.0" fitWidth="16.0"
-                                                           image="@icons/box.png" preserveRatio="true"/>
+                                                <ImageView fitHeight="16.0" fitWidth="16.0" preserveRatio="true">
+                                                    <image>
+                                                        <Image url="@icons/box.png"/>
+                                                    </image>
+                                                </ImageView>
                                                 <Label text="Tambah Stok" maxWidth="Infinity"
                                                        HBox.hgrow="ALWAYS" styleClass="nav-label"/>
                                             </children>
@@ -76,8 +85,11 @@
                                     <graphic>
                                         <HBox alignment="CENTER_LEFT" spacing="8.0" maxWidth="Infinity">
                                             <children>
-                                                <ImageView fitHeight="16.0" fitWidth="16.0"
-                                                           image="@icons/cart.png" preserveRatio="true"/>
+                                                <ImageView fitHeight="16.0" fitWidth="16.0" preserveRatio="true">
+                                                    <image>
+                                                        <Image url="@icons/cart.png"/>
+                                                    </image>
+                                                </ImageView>
                                                 <Label text="Catat Pesanan" maxWidth="Infinity"
                                                        HBox.hgrow="ALWAYS" styleClass="nav-label"/>
                                             </children>
@@ -90,8 +102,11 @@
                                     <graphic>
                                         <HBox alignment="CENTER_LEFT" spacing="8.0" maxWidth="Infinity">
                                             <children>
-                                                <ImageView fitHeight="16.0" fitWidth="16.0"
-                                                           image="@icons/payment.png" preserveRatio="true"/>
+                                                <ImageView fitHeight="16.0" fitWidth="16.0" preserveRatio="true">
+                                                    <image>
+                                                        <Image url="@icons/payment.png"/>
+                                                    </image>
+                                                </ImageView>
                                                 <Label text="Konfirmasi Pembayaran" maxWidth="Infinity"
                                                        HBox.hgrow="ALWAYS" styleClass="nav-label"/>
                                                 <Label fx:id="paymentBadge" text="0" styleClass="payment-badge"/>
@@ -105,8 +120,11 @@
                                     <graphic>
                                         <HBox alignment="CENTER_LEFT" spacing="8.0" maxWidth="Infinity">
                                             <children>
-                                                <ImageView fitHeight="16.0" fitWidth="16.0"
-                                                           image="@icons/chart.png" preserveRatio="true"/>
+                                                <ImageView fitHeight="16.0" fitWidth="16.0" preserveRatio="true">
+                                                    <image>
+                                                        <Image url="@icons/chart.png"/>
+                                                    </image>
+                                                </ImageView>
                                                 <Label text="Laporan Pendapatan" maxWidth="Infinity"
                                                        HBox.hgrow="ALWAYS" styleClass="nav-label"/>
                                             </children>
@@ -125,8 +143,11 @@
                     <children>
                         <StackPane styleClass="profile-icon">
                             <children>
-                                <ImageView fitHeight="17.0" fitWidth="17.0"
-                                           image="@icons/store-profile.png" preserveRatio="true"/>
+                                <ImageView fitHeight="17.0" fitWidth="17.0" preserveRatio="true">
+                                    <image>
+                                        <Image url="@icons/store-profile.png"/>
+                                    </image>
+                                </ImageView>
                             </children>
                         </StackPane>
                         <VBox spacing="2.0">
@@ -154,8 +175,11 @@
                             </children>
                         </HBox>
                         <Region HBox.hgrow="ALWAYS"/>
-                        <ImageView fitHeight="15.0" fitWidth="15.0"
-                                   image="@icons/calendar.png" preserveRatio="true"/>
+                        <ImageView fitHeight="15.0" fitWidth="15.0" preserveRatio="true">
+                            <image>
+                                <Image url="@icons/calendar.png"/>
+                            </image>
+                        </ImageView>
                         <Label fx:id="dateLabel" text="Rabu, 30 Desember 2026"
                                styleClass="date-label"/>
                     </children>

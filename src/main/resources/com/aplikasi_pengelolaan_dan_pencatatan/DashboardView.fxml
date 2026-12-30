@@ -5,6 +5,7 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
+<?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
@@ -32,8 +33,11 @@
                             <children>
                                 <StackPane styleClass="metric-icon income-icon">
                                     <children>
-                                        <ImageView fitHeight="18.0" fitWidth="18.0"
-                                                   image="@icons/chart.png" preserveRatio="true"/>
+                                        <ImageView fitHeight="18.0" fitWidth="18.0" preserveRatio="true">
+                                            <image>
+                                                <Image url="@icons/chart.png"/>
+                                            </image>
+                                        </ImageView>
                                     </children>
                                 </StackPane>
                                 <Label text="Total Omzet Bulan Ini" styleClass="metric-label"/>
@@ -49,8 +53,11 @@
                             <children>
                                 <StackPane styleClass="metric-icon paid-icon">
                                     <children>
-                                        <ImageView fitHeight="18.0" fitWidth="18.0"
-                                                   image="@icons/payment.png" preserveRatio="true"/>
+                                        <ImageView fitHeight="18.0" fitWidth="18.0" preserveRatio="true">
+                                            <image>
+                                                <Image url="@icons/payment.png"/>
+                                            </image>
+                                        </ImageView>
                                     </children>
                                 </StackPane>
                                 <Label text="Transaksi Lunas" styleClass="metric-label"/>
@@ -66,8 +73,11 @@
                             <children>
                                 <StackPane styleClass="metric-icon pending-icon">
                                     <children>
-                                        <ImageView fitHeight="18.0" fitWidth="18.0"
-                                                   image="@icons/cart.png" preserveRatio="true"/>
+                                        <ImageView fitHeight="18.0" fitWidth="18.0" preserveRatio="true">
+                                            <image>
+                                                <Image url="@icons/cart.png"/>
+                                            </image>
+                                        </ImageView>
                                     </children>
                                 </StackPane>
                                 <Label text="Menunggu Pembayaran" styleClass="metric-label"/>
@@ -98,8 +108,11 @@
                                     <children>
                                         <StackPane styleClass="quick-icon stock-quick-icon">
                                             <children>
-                                                <ImageView fitHeight="19.0" fitWidth="19.0"
-                                                           image="@icons/box.png" preserveRatio="true"/>
+                                                <ImageView fitHeight="19.0" fitWidth="19.0" preserveRatio="true">
+                                                    <image>
+                                                        <Image url="@icons/box.png"/>
+                                                    </image>
+                                                </ImageView>
                                             </children>
                                         </StackPane>
                                         <VBox spacing="3.0">
@@ -120,8 +133,11 @@
                                     <children>
                                         <StackPane styleClass="quick-icon order-quick-icon">
                                             <children>
-                                                <ImageView fitHeight="19.0" fitWidth="19.0"
-                                                           image="@icons/cart.png" preserveRatio="true"/>
+                                                <ImageView fitHeight="19.0" fitWidth="19.0" preserveRatio="true">
+                                                    <image>
+                                                        <Image url="@icons/cart.png"/>
+                                                    </image>
+                                                </ImageView>
                                             </children>
                                         </StackPane>
                                         <VBox spacing="3.0">
@@ -142,8 +158,11 @@
                                     <children>
                                         <StackPane styleClass="quick-icon payment-quick-icon">
                                             <children>
-                                                <ImageView fitHeight="19.0" fitWidth="19.0"
-                                                           image="@icons/payment.png" preserveRatio="true"/>
+                                                <ImageView fitHeight="19.0" fitWidth="19.0" preserveRatio="true">
+                                                    <image>
+                                                        <Image url="@icons/payment.png"/>
+                                                    </image>
+                                                </ImageView>
                                             </children>
                                         </StackPane>
                                         <VBox spacing="3.0">
@@ -164,8 +183,11 @@
                                     <children>
                                         <StackPane styleClass="quick-icon report-quick-icon">
                                             <children>
-                                                <ImageView fitHeight="19.0" fitWidth="19.0"
-                                                           image="@icons/chart.png" preserveRatio="true"/>
+                                                <ImageView fitHeight="19.0" fitWidth="19.0" preserveRatio="true">
+                                                    <image>
+                                                        <Image url="@icons/chart.png"/>
+                                                    </image>
+                                                </ImageView>
                                             </children>
                                         </StackPane>
                                         <VBox spacing="3.0">
