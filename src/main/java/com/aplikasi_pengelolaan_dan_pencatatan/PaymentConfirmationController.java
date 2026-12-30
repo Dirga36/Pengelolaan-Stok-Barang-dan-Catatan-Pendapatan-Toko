@@ -110,6 +110,7 @@ public class PaymentConfirmationController {
 
     @FXML
     private void initialize() {
+        ordersTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
         orderNumberColumn.setCellValueFactory(
                 cell -> new javafx.beans.property.SimpleStringProperty(cell.getValue().orderNumber()));
         createdAtColumn.setCellValueFactory(

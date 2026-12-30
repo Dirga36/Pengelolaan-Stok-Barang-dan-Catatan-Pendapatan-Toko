@@ -51,7 +51,6 @@
                             </children>
                         </HBox>
                         <TableView fx:id="ordersTable" styleClass="payment-table"
-                                   columnResizePolicy="CONSTRAINED_RESIZE_POLICY"
                                    VBox.vgrow="ALWAYS">
                             <placeholder>
                                 <Label text="Tidak ada pesanan pada status ini."
