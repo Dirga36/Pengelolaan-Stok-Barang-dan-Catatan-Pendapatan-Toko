@@ -217,8 +217,10 @@
                     </children>
                 </HBox>
                 <TableView fx:id="activityTable" VBox.vgrow="ALWAYS"
-                           placeholder="Belum ada aktivitas terbaru."
                            styleClass="activity-table">
+                    <placeholder>
+                        <Label text="Belum ada aktivitas terbaru."/>
+                    </placeholder>
                     <columns>
                         <TableColumn fx:id="dateColumn" text="Waktu" prefWidth="142.0"/>
                         <TableColumn fx:id="activityColumn" text="Aktivitas" prefWidth="155.0"/>

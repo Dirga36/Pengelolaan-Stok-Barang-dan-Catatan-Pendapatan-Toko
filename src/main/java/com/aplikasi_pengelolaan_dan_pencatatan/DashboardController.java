@@ -8,6 +8,7 @@ import com.aplikasi_pengelolaan_dan_pencatatan.service.IncomeReportService;
 import com.aplikasi_pengelolaan_dan_pencatatan.service.OrderService;
 import com.aplikasi_pengelolaan_dan_pencatatan.service.StockMovementService;
 import com.aplikasi_pengelolaan_dan_pencatatan.util.IndonesianFormat;
+import com.aplikasi_pengelolaan_dan_pencatatan.util.TimestampParser;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
@@ -135,7 +136,7 @@ public class DashboardController {
         List<ActivityRow> activities = new ArrayList<>();
         for (StockMovement movement : movements) {
             if (movement.type() == MovementType.MASUK) {
-                Instant happenedAt = Instant.parse(movement.createdAt());
+                Instant happenedAt = TimestampParser.parseInstant(movement.createdAt());
                 activities.add(new ActivityRow(
                         happenedAt,
                         ACTIVITY_DATE_FORMAT.format(happenedAt),
@@ -146,7 +147,7 @@ public class DashboardController {
         }
         for (OrderReceipt order : paidOrders) {
             if (order.paidAt() != null) {
-                Instant happenedAt = Instant.parse(order.paidAt());
+                Instant happenedAt = TimestampParser.parseInstant(order.paidAt());
                 activities.add(new ActivityRow(
                         happenedAt,
                         ACTIVITY_DATE_FORMAT.format(happenedAt),

@@ -101,8 +101,10 @@
                     </children>
                 </HBox>
                 <TableView fx:id="paidOrdersTable" VBox.vgrow="ALWAYS"
-                           placeholder="Belum ada transaksi lunas pada bulan yang dipilih."
                            styleClass="report-table">
+                    <placeholder>
+                        <Label text="Belum ada transaksi lunas pada bulan yang dipilih."/>
+                    </placeholder>
                     <columns>
                         <TableColumn fx:id="paidDateColumn" text="Tanggal" prefWidth="142.0"/>
                         <TableColumn fx:id="orderIdColumn" text="ID Pesanan" prefWidth="210.0"/>
@@ -113,8 +115,10 @@
                 </TableView>
                 <TableView fx:id="stockMovementsTable" VBox.vgrow="ALWAYS"
                            visible="false" managed="false"
-                           placeholder="Belum ada mutasi stok pada bulan yang dipilih."
                            styleClass="report-table">
+                    <placeholder>
+                        <Label text="Belum ada mutasi stok pada bulan yang dipilih."/>
+                    </placeholder>
                     <columns>
                         <TableColumn fx:id="movementDateColumn" text="Tanggal" prefWidth="145.0"/>
                         <TableColumn fx:id="productNameColumn" text="Nama Barang" prefWidth="190.0"/>

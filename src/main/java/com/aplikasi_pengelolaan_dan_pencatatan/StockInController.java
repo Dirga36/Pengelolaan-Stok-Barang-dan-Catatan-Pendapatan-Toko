@@ -5,6 +5,7 @@ import com.aplikasi_pengelolaan_dan_pencatatan.model.StockMovement;
 import com.aplikasi_pengelolaan_dan_pencatatan.service.ProductService;
 import com.aplikasi_pengelolaan_dan_pencatatan.service.StockMovementService;
 import com.aplikasi_pengelolaan_dan_pencatatan.util.IndonesianFormat;
+import com.aplikasi_pengelolaan_dan_pencatatan.util.TimestampParser;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
@@ -21,7 +22,6 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 import javafx.util.StringConverter;
 
-import java.time.Instant;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -505,7 +505,7 @@ public class StockInController {
     }
 
     private static String formatMovementDate(String timestamp) {
-        return MOVEMENT_DATE_FORMAT.format(Instant.parse(timestamp));
+        return MOVEMENT_DATE_FORMAT.format(TimestampParser.parseInstant(timestamp));
     }
 
     private static void setFieldError(Label label, String message) {

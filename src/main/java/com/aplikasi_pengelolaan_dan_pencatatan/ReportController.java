@@ -7,6 +7,7 @@ import com.aplikasi_pengelolaan_dan_pencatatan.service.IncomeReportService;
 import com.aplikasi_pengelolaan_dan_pencatatan.service.OrderService;
 import com.aplikasi_pengelolaan_dan_pencatatan.service.StockMovementService;
 import com.aplikasi_pengelolaan_dan_pencatatan.util.IndonesianFormat;
+import com.aplikasi_pengelolaan_dan_pencatatan.util.TimestampParser;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -15,8 +16,6 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 
-import java.time.Instant;
-import java.time.LocalDateTime;
 import java.time.Month;
 import java.time.Year;
 import java.time.YearMonth;
@@ -230,13 +229,9 @@ public class ReportController {
             return "Tanggal tidak tersedia";
         }
         try {
-            return Instant.parse(value).atZone(ZoneId.systemDefault()).format(DISPLAY_DATE);
+            return TimestampParser.parseInstant(value).atZone(ZoneId.systemDefault()).format(DISPLAY_DATE);
         } catch (java.time.format.DateTimeParseException exception) {
-            try {
-                return LocalDateTime.parse(value.replace(' ', 'T')).format(DISPLAY_DATE);
-            } catch (java.time.format.DateTimeParseException ignored) {
-                return value;
-            }
+            return value;
         }
     }
 

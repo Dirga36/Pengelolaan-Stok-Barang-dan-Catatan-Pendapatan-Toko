@@ -16,8 +16,12 @@ import javafx.scene.layout.VBox;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public class MainController {
+
+    private static final Logger LOGGER = Logger.getLogger(MainController.class.getName());
 
     @FXML
     private StackPane contentHost;
@@ -71,7 +75,7 @@ public class MainController {
             contentHost.getChildren().setAll(dashboard);
             dashboardController.refresh();
         } catch (IOException exception) {
-            showDashboardError();
+            showDashboardError(exception);
         }
     }
 
@@ -84,12 +88,8 @@ public class MainController {
             Parent stockView = loader.load();
             contentHost.getChildren().setAll(stockView);
         } catch (IOException exception) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle("Tambah Stok Barang");
-            alert.setHeaderText("Layar tambah stok tidak dapat dibuka");
-            alert.setContentText(
-                    "Silakan tutup dan buka kembali aplikasi. Jika masalah berlanjut, hubungi pengelola aplikasi.");
-            alert.showAndWait();
+            showLoadError("StockInView.fxml", "Tambah Stok Barang", "Layar tambah stok tidak dapat dibuka",
+                    exception);
         }
     }
 
@@ -104,12 +104,8 @@ public class MainController {
             orderController.setOnOrderSaved(this::refreshSidebarBadge);
             contentHost.getChildren().setAll(orderView);
         } catch (IOException exception) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle("Catat Pesanan Pelanggan");
-            alert.setHeaderText("Layar catat pesanan tidak dapat dibuka");
-            alert.setContentText(
-                    "Silakan tutup dan buka kembali aplikasi. Jika masalah berlanjut, hubungi pengelola aplikasi.");
-            alert.showAndWait();
+            showLoadError("OrderCreateView.fxml", "Catat Pesanan Pelanggan",
+                    "Layar catat pesanan tidak dapat dibuka", exception);
         }
     }
 
@@ -124,12 +120,8 @@ public class MainController {
             paymentController.setOnOrderChanged(this::refreshSidebarBadge);
             contentHost.getChildren().setAll(paymentView);
         } catch (IOException exception) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle("Konfirmasi Pembayaran");
-            alert.setHeaderText("Layar konfirmasi pembayaran tidak dapat dibuka");
-            alert.setContentText(
-                    "Silakan tutup dan buka kembali aplikasi. Jika masalah berlanjut, hubungi pengelola aplikasi.");
-            alert.showAndWait();
+            showLoadError("PaymentConfirmationView.fxml", "Konfirmasi Pembayaran",
+                    "Layar konfirmasi pembayaran tidak dapat dibuka", exception);
         }
     }
 
@@ -142,12 +134,7 @@ public class MainController {
                     MainController.class.getResource("ReportView.fxml"));
             contentHost.getChildren().setAll(reportView);
         } catch (IOException exception) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle("Laporan Pendapatan");
-            alert.setHeaderText("Layar laporan tidak dapat dibuka");
-            alert.setContentText(
-                    "Silakan tutup dan buka kembali aplikasi. Jika masalah berlanjut, hubungi pengelola aplikasi.");
-            alert.showAndWait();
+            showLoadError("ReportView.fxml", "Laporan Pendapatan", "Layar laporan tidak dapat dibuka", exception);
         }
     }
 
@@ -163,10 +150,15 @@ public class MainController {
         paymentBadge.setManaged(hasPendingPayments);
     }
 
-    private void showDashboardError() {
+    private void showDashboardError(IOException exception) {
+        showLoadError("DashboardView.fxml", "Ringkasan Toko", "Layar ringkasan tidak dapat dibuka", exception);
+    }
+
+    private void showLoadError(String resource, String title, String header, IOException exception) {
+        LOGGER.log(Level.SEVERE, "Could not load FXML resource " + resource, exception);
         Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle("Ringkasan Toko");
-        alert.setHeaderText("Layar ringkasan tidak dapat dibuka");
+        alert.setTitle(title);
+        alert.setHeaderText(header);
         alert.setContentText(
                 "Silakan tutup dan buka kembali aplikasi. Jika masalah berlanjut, hubungi pengelola aplikasi.");
         alert.showAndWait();

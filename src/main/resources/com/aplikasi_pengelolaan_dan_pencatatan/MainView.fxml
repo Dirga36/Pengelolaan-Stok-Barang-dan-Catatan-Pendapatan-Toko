@@ -152,8 +152,8 @@
                         </StackPane>
                         <VBox spacing="2.0">
                             <children>
-                                <Label text="Toko Sumber Rezeki" styleClass="profile-title"/>
-                                <Label text="Toko kelontong" styleClass="profile-subtitle"/>
+                                <Label text="Instyle Konveksi" styleClass="profile-title"/>
+                                <Label text="" styleClass="profile-subtitle"/>
                             </children>
                         </VBox>
                     </children>

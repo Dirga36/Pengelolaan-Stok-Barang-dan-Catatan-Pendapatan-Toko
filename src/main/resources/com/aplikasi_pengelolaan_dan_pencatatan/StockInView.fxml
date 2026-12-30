@@ -172,8 +172,10 @@
                     </children>
                 </VBox>
                 <TableView fx:id="historyTable" prefHeight="158.0" minHeight="132.0"
-                           placeholder="Belum ada riwayat barang masuk."
                            styleClass="stock-history-table">
+                    <placeholder>
+                        <Label text="Belum ada riwayat barang masuk."/>
+                    </placeholder>
                     <columns>
                         <TableColumn fx:id="dateColumn" text="Tanggal" prefWidth="155.0"/>
                         <TableColumn fx:id="productColumn" text="Kode / Nama Barang"
