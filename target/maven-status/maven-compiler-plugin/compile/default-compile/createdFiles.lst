@@ -2,3 +2,4 @@ com\aplikasi_pengelolaan_dan_pencatatan\App.class
 com\aplikasi_pengelolaan_dan_pencatatan\SecondaryController.class
 module-info.class
 com\aplikasi_pengelolaan_dan_pencatatan\PrimaryController.class
+com\aplikasi_pengelolaan_dan_pencatatan\Database.class
