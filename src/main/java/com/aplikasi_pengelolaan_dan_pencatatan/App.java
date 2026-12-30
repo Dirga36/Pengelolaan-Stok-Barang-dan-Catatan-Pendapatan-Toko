@@ -20,7 +20,7 @@ public class App extends Application {
     public void start(Stage stage) throws IOException, SQLException {
         Database.initializeSchema();
         Database.verifyConnection();
-        scene = new Scene(loadFXML("primary"), 640, 480);
+        scene = new Scene(loadFXML("MainView"), 1280, 800);
         stage.setScene(scene);
         stage.show();
     }
