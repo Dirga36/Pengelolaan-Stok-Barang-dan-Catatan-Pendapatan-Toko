@@ -2,19 +2,20 @@ package com.aplikasi_pengelolaan_dan_pencatatan.service;
 
 import com.aplikasi_pengelolaan_dan_pencatatan.Database;
 import com.aplikasi_pengelolaan_dan_pencatatan.model.MonthlyIncomeReport;
+import com.aplikasi_pengelolaan_dan_pencatatan.model.OrderReceipt;
+import com.aplikasi_pengelolaan_dan_pencatatan.repository.OrderRepository;
 
 import java.sql.SQLException;
 import java.time.YearMonth;
 import java.time.ZoneId;
+import java.util.List;
 
 public final class IncomeReportService {
 
     public MonthlyIncomeReport getMonthlyReport(YearMonth period) {
-        if (period == null) {
-            throw new IllegalArgumentException("Bulan dan tahun laporan wajib dipilih.");
-        }
-        var start = period.atDay(1).atStartOfDay(ZoneId.systemDefault()).toInstant().toString();
-        var end = period.plusMonths(1).atDay(1).atStartOfDay(ZoneId.systemDefault()).toInstant().toString();
+        validatePeriod(period);
+        var start = periodStart(period);
+        var end = periodStart(period.plusMonths(1));
         try (var connection = Database.getConnection();
              var statement = connection.prepareStatement("""
                      SELECT COALESCE(SUM(total_amount), 0), COUNT(*)
@@ -31,6 +32,26 @@ public final class IncomeReportService {
             }
         } catch (SQLException exception) {
             throw new IllegalStateException("Gagal memuat laporan pendapatan bulanan.", exception);
+        }
+    }
+
+    public List<OrderReceipt> getPaidOrders(YearMonth period) {
+        validatePeriod(period);
+        try (var connection = Database.getConnection()) {
+            return OrderRepository.findPaidInPeriod(
+                    connection, periodStart(period), periodStart(period.plusMonths(1)));
+        } catch (SQLException exception) {
+            throw new IllegalStateException("Gagal memuat transaksi lunas bulanan.", exception);
+        }
+    }
+
+    private static String periodStart(YearMonth period) {
+        return period.atDay(1).atStartOfDay(ZoneId.systemDefault()).toInstant().toString();
+    }
+
+    private static void validatePeriod(YearMonth period) {
+        if (period == null) {
+            throw new IllegalArgumentException("Bulan dan tahun laporan wajib dipilih.");
         }
     }
 }

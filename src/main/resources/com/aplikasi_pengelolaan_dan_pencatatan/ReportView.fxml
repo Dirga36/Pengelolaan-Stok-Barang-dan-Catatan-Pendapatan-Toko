@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="16.0" styleClass="page-content report-page"
+      xmlns="http://javafx.com/javafx/27.0.1"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.aplikasi_pengelolaan_dan_pencatatan.ReportController">
+    <children>
+        <VBox spacing="4.0">
+            <children>
+                <Label text="02 / LAPORAN &amp; PEMERIKSAAN" styleClass="page-eyebrow"/>
+                <Label text="Laporan Pendapatan Bulanan &amp; Pemeriksaan Gudang"
+                       styleClass="page-title"/>
+                <Label text="Pantau transaksi lunas dan telusuri pergerakan stok barang."
+                       styleClass="page-description"/>
+            </children>
+        </VBox>
+        <VBox spacing="11.0" styleClass="report-filter-card">
+            <children>
+                <Label text="Periode laporan" styleClass="report-section-title"/>
+                <HBox alignment="BOTTOM_LEFT" spacing="12.0">
+                    <children>
+                        <VBox spacing="5.0" HBox.hgrow="ALWAYS" styleClass="report-filter-field">
+                            <children>
+                                <Label text="Bulan" styleClass="stock-field-label"/>
+                                <ComboBox fx:id="monthSelector" maxWidth="Infinity"
+                                          styleClass="stock-combo-box"/>
+                            </children>
+                        </VBox>
+                        <VBox spacing="5.0" HBox.hgrow="ALWAYS" styleClass="report-filter-field">
+                            <children>
+                                <Label text="Tahun" styleClass="stock-field-label"/>
+                                <ComboBox fx:id="yearSelector" maxWidth="Infinity"
+                                          styleClass="stock-combo-box"/>
+                            </children>
+                        </VBox>
+                        <Button text="Tampilkan Laporan" onAction="#refreshReport"
+                                styleClass="stock-save-button"/>
+                    </children>
+                </HBox>
+            </children>
+            <padding>
+                <Insets top="14.0" right="16.0" bottom="14.0" left="16.0"/>
+            </padding>
+        </VBox>
+        <HBox spacing="12.0" styleClass="dashboard-card-row">
+            <children>
+                <VBox spacing="9.0" HBox.hgrow="ALWAYS" styleClass="metric-card income-card report-metric-card">
+                    <children>
+                        <Label text="Total Uang Masuk" styleClass="metric-label"/>
+                        <Label fx:id="incomeValue" text="—" styleClass="metric-value"/>
+                        <Label fx:id="periodLabel" text="Bulan berjalan" styleClass="metric-caption"/>
+                    </children>
+                </VBox>
+                <VBox spacing="9.0" HBox.hgrow="ALWAYS" styleClass="metric-card paid-card report-metric-card">
+                    <children>
+                        <Label text="Jumlah Transaksi Lunas" styleClass="metric-label"/>
+                        <Label fx:id="transactionCountValue" text="—" styleClass="metric-value"/>
+                        <Label text="Pesanan dengan pembayaran terkonfirmasi"
+                               styleClass="metric-caption"/>
+                    </children>
+                </VBox>
+            </children>
+        </HBox>
+        <HBox spacing="8.0" styleClass="report-inclusion-note">
+            <children>
+                <Label text="ⓘ" styleClass="report-note-icon"/>
+                <Label text="Pesanan berstatus Menunggu Pembayaran atau Dibatalkan tidak dihitung dalam laporan."
+                       wrapText="true" HBox.hgrow="ALWAYS" styleClass="report-note-text"/>
+            </children>
+            <padding>
+                <Insets top="9.0" right="12.0" bottom="9.0" left="12.0"/>
+            </padding>
+        </HBox>
+        <Label fx:id="serviceMessageLabel" visible="false" managed="false"
+               wrapText="true" styleClass="report-error-message"/>
+        <VBox spacing="10.0" styleClass="report-table-card" VBox.vgrow="ALWAYS">
+            <children>
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <children>
+                        <Label text="Rincian Laporan" styleClass="report-section-title"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <HBox spacing="4.0" styleClass="report-tab-bar">
+                            <children>
+                                <Button fx:id="paidTabButton" text="Transaksi Lunas"
+                                        onAction="#showPaidTransactions"
+                                        styleClass="report-tab active"/>
+                                <Button fx:id="stockTabButton" text="Riwayat Mutasi Stok"
+                                        onAction="#showStockMovements" styleClass="report-tab"/>
+                            </children>
+                        </HBox>
+                    </children>
+                </HBox>
+                <TableView fx:id="paidOrdersTable" VBox.vgrow="ALWAYS"
+                           placeholder="Belum ada transaksi lunas pada bulan yang dipilih."
+                           styleClass="report-table">
+                    <columns>
+                        <TableColumn fx:id="paidDateColumn" text="Tanggal" prefWidth="142.0"/>
+                        <TableColumn fx:id="orderIdColumn" text="ID Pesanan" prefWidth="210.0"/>
+                        <TableColumn fx:id="itemSummaryColumn" text="Detail Item" prefWidth="270.0"/>
+                        <TableColumn fx:id="paidTotalColumn" text="Total" prefWidth="135.0"/>
+                        <TableColumn fx:id="paidStatusColumn" text="Status" prefWidth="100.0"/>
+                    </columns>
+                </TableView>
+                <TableView fx:id="stockMovementsTable" VBox.vgrow="ALWAYS"
+                           visible="false" managed="false"
+                           placeholder="Belum ada mutasi stok pada bulan yang dipilih."
+                           styleClass="report-table">
+                    <columns>
+                        <TableColumn fx:id="movementDateColumn" text="Tanggal" prefWidth="145.0"/>
+                        <TableColumn fx:id="productNameColumn" text="Nama Barang" prefWidth="190.0"/>
+                        <TableColumn fx:id="movementTypeColumn" text="Jenis" prefWidth="100.0"/>
+                        <TableColumn fx:id="quantityColumn" text="Jumlah" prefWidth="90.0"/>
+                        <TableColumn fx:id="movementNoteColumn" text="Keterangan / ID Pesanan"
+                                     prefWidth="250.0"/>
+                    </columns>
+                </TableView>
+            </children>
+            <padding>
+                <Insets top="14.0" right="14.0" bottom="12.0" left="14.0"/>
+            </padding>
+        </VBox>
+    </children>
+</VBox>

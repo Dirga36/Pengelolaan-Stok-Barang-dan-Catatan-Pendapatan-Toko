@@ -91,6 +91,32 @@ public final class OrderRepository {
         return orders;
     }
 
+    public static List<OrderReceipt> findPaidInPeriod(
+            Connection connection, String start, String end) throws SQLException {
+        List<OrderReceipt> orders = new ArrayList<>();
+        try (PreparedStatement statement = connection.prepareStatement("""
+                SELECT id, order_number, status, total_amount, created_at, paid_at
+                FROM orders
+                WHERE status = 'LUNAS' AND paid_at >= ? AND paid_at < ?
+                ORDER BY paid_at DESC, id DESC
+                """)) {
+            statement.setString(1, start);
+            statement.setString(2, end);
+            try (ResultSet result = statement.executeQuery()) {
+                while (result.next()) {
+                    orders.add(new OrderReceipt(
+                            result.getLong("id"),
+                            result.getString("order_number"),
+                            OrderStatus.valueOf(result.getString("status")),
+                            result.getLong("total_amount"),
+                            result.getString("created_at"),
+                            result.getString("paid_at")));
+                }
+            }
+        }
+        return orders;
+    }
+
     public static void insertItem(Connection connection, long orderId, OrderItem item) throws SQLException {
         try (PreparedStatement statement = connection.prepareStatement("""
                 INSERT INTO order_items (order_id, product_id, product_name, unit_price, quantity, subtotal)

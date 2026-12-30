@@ -77,26 +77,78 @@ public class MainController {
 
     @FXML
     private void showStock() {
-        showPage("Tambah Stok", "Tambah Stok Barang",
-                "Formulir dan riwayat penambahan stok akan ditampilkan di sini.", stockButton);
+        breadcrumbLabel.setText("Tambah Stok");
+        setActiveButton(stockButton);
+        try {
+            FXMLLoader loader = new FXMLLoader(MainController.class.getResource("StockInView.fxml"));
+            Parent stockView = loader.load();
+            contentHost.getChildren().setAll(stockView);
+        } catch (IOException exception) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Tambah Stok Barang");
+            alert.setHeaderText("Layar tambah stok tidak dapat dibuka");
+            alert.setContentText(
+                    "Silakan tutup dan buka kembali aplikasi. Jika masalah berlanjut, hubungi pengelola aplikasi.");
+            alert.showAndWait();
+        }
     }
 
     @FXML
     private void showOrders() {
-        showPage("Catat Pesanan", "Catat Pesanan",
-                "Formulir pencatatan pesanan akan ditampilkan di sini.", orderButton);
+        breadcrumbLabel.setText("Catat Pesanan");
+        setActiveButton(orderButton);
+        try {
+            FXMLLoader loader = new FXMLLoader(MainController.class.getResource("OrderCreateView.fxml"));
+            Parent orderView = loader.load();
+            OrderCreateController orderController = loader.getController();
+            orderController.setOnOrderSaved(this::refreshSidebarBadge);
+            contentHost.getChildren().setAll(orderView);
+        } catch (IOException exception) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Catat Pesanan Pelanggan");
+            alert.setHeaderText("Layar catat pesanan tidak dapat dibuka");
+            alert.setContentText(
+                    "Silakan tutup dan buka kembali aplikasi. Jika masalah berlanjut, hubungi pengelola aplikasi.");
+            alert.showAndWait();
+        }
     }
 
     @FXML
     private void showPayments() {
-        showPage("Konfirmasi Pembayaran", "Konfirmasi Pembayaran",
-                "Daftar pesanan yang menunggu pembayaran akan ditampilkan di sini.", paymentButton);
+        breadcrumbLabel.setText("Konfirmasi Pembayaran");
+        setActiveButton(paymentButton);
+        try {
+            FXMLLoader loader = new FXMLLoader(MainController.class.getResource("PaymentConfirmationView.fxml"));
+            Parent paymentView = loader.load();
+            PaymentConfirmationController paymentController = loader.getController();
+            paymentController.setOnOrderChanged(this::refreshSidebarBadge);
+            contentHost.getChildren().setAll(paymentView);
+        } catch (IOException exception) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Konfirmasi Pembayaran");
+            alert.setHeaderText("Layar konfirmasi pembayaran tidak dapat dibuka");
+            alert.setContentText(
+                    "Silakan tutup dan buka kembali aplikasi. Jika masalah berlanjut, hubungi pengelola aplikasi.");
+            alert.showAndWait();
+        }
     }
 
     @FXML
     private void showIncome() {
-        showPage("Laporan Pendapatan", "Laporan Pendapatan",
-                "Laporan pendapatan toko akan ditampilkan di sini.", incomeButton);
+        breadcrumbLabel.setText("Laporan Pendapatan");
+        setActiveButton(incomeButton);
+        try {
+            Parent reportView = FXMLLoader.load(
+                    MainController.class.getResource("ReportView.fxml"));
+            contentHost.getChildren().setAll(reportView);
+        } catch (IOException exception) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Laporan Pendapatan");
+            alert.setHeaderText("Layar laporan tidak dapat dibuka");
+            alert.setContentText(
+                    "Silakan tutup dan buka kembali aplikasi. Jika masalah berlanjut, hubungi pengelola aplikasi.");
+            alert.showAndWait();
+        }
     }
 
     public void refreshSidebarBadge() {

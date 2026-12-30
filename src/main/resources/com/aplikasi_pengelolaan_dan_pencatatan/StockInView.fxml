@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="18.0" styleClass="page-content stock-page"
+      xmlns="http://javafx.com/javafx/27.0.1"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.aplikasi_pengelolaan_dan_pencatatan.StockInController">
+    <children>
+        <VBox spacing="4.0">
+            <children>
+                <Label text="01 / PERSEDIAAN" styleClass="page-eyebrow"/>
+                <Label text="Tambah Stok Barang" styleClass="page-title"/>
+                <Label text="Catat barang masuk untuk restok atau daftarkan barang baru."
+                       styleClass="page-description"/>
+            </children>
+        </VBox>
+        <VBox spacing="13.0" styleClass="stock-form-card">
+            <children>
+                <Label text="Barang masuk" styleClass="stock-section-title"/>
+                <HBox spacing="4.0" styleClass="stock-mode-switch">
+                    <children>
+                        <Button fx:id="existingModeButton" text="Barang Sudah Terdaftar"
+                                onAction="#showExistingMode" styleClass="stock-mode-tab active"/>
+                        <Button fx:id="newModeButton" text="Daftarkan Barang Baru"
+                                onAction="#showNewMode" styleClass="stock-mode-tab"/>
+                    </children>
+                </HBox>
+                <VBox fx:id="existingModeForm" spacing="13.0">
+                    <children>
+                        <HBox spacing="14.0" styleClass="stock-fields-row">
+                            <children>
+                                <VBox spacing="6.0" HBox.hgrow="ALWAYS" styleClass="stock-field-group">
+                                    <children>
+                                        <Label text="Nama atau Kode Barang" styleClass="stock-field-label"/>
+                                        <ComboBox fx:id="productSelector" editable="true"
+                                                  maxWidth="Infinity" prefHeight="40.0"
+                                                  promptText="Cari nama atau kode barang"
+                                                  styleClass="stock-combo-box"/>
+                                        <Label fx:id="productSelectionError" text="Pilih barang yang terdaftar."
+                                               visible="false" managed="false"
+                                               styleClass="stock-field-error"/>
+                                    </children>
+                                </VBox>
+                                <VBox spacing="6.0" HBox.hgrow="ALWAYS" styleClass="stock-field-group">
+                                    <children>
+                                        <Label text="Jumlah Masuk" styleClass="stock-field-label"/>
+                                        <HBox fx:id="quantityInputWrap" alignment="CENTER_LEFT"
+                                              styleClass="stock-input-wrap">
+                                            <children>
+                                                <TextField fx:id="quantityField" text="0"
+                                                           promptText="Contoh: 12"
+                                                           styleClass="stock-text-field"
+                                                           HBox.hgrow="ALWAYS"/>
+                                                <Label text="pcs" styleClass="stock-unit-label"/>
+                                            </children>
+                                        </HBox>
+                                        <Label fx:id="quantityError" text="Jumlah harus lebih dari 0."
+                                               styleClass="stock-field-error"/>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </HBox>
+                        <HBox spacing="8.0" alignment="CENTER_LEFT" styleClass="stock-preview">
+                            <children>
+                                <Label text="▣" styleClass="stock-preview-icon"/>
+                                <Label fx:id="currentStockLabel" text="Stok saat ini: — pcs"
+                                       styleClass="stock-preview-strong"/>
+                                <Label text="→" styleClass="stock-preview-arrow"/>
+                                <Label fx:id="stockAfterLabel"
+                                       text="Pilih barang untuk melihat pratinjau stok."
+                                       wrapText="true" HBox.hgrow="ALWAYS"
+                                       styleClass="stock-preview-text"/>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+                <VBox fx:id="newModeForm" spacing="12.0" visible="false" managed="false">
+                    <children>
+                        <HBox spacing="14.0" styleClass="stock-fields-row">
+                            <children>
+                                <VBox spacing="6.0" HBox.hgrow="ALWAYS" styleClass="stock-field-group">
+                                    <children>
+                                        <Label text="Nama Barang Baru" styleClass="stock-field-label"/>
+                                        <TextField fx:id="newProductNameField" promptText="Nama barang"
+                                                   styleClass="stock-text-field"/>
+                                        <Label fx:id="newProductNameError" visible="false" managed="false"
+                                               styleClass="stock-field-error"/>
+                                    </children>
+                                </VBox>
+                                <VBox spacing="6.0" HBox.hgrow="ALWAYS" styleClass="stock-field-group">
+                                    <children>
+                                        <Label text="Kode Barang" styleClass="stock-field-label"/>
+                                        <TextField fx:id="newProductCodeField" promptText="Contoh: BRG-005"
+                                                   styleClass="stock-text-field"/>
+                                        <Label fx:id="newProductCodeError" visible="false" managed="false"
+                                               styleClass="stock-field-error"/>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </HBox>
+                        <HBox spacing="14.0" styleClass="stock-fields-row">
+                            <children>
+                                <VBox spacing="6.0" HBox.hgrow="ALWAYS" styleClass="stock-field-group">
+                                    <children>
+                                        <Label text="Harga Jual (Rp)" styleClass="stock-field-label"/>
+                                        <TextField fx:id="sellingPriceField" promptText="Contoh: 12500"
+                                                   styleClass="stock-text-field"/>
+                                        <Label fx:id="sellingPriceError" visible="false" managed="false"
+                                               styleClass="stock-field-error"/>
+                                    </children>
+                                </VBox>
+                                <VBox spacing="6.0" HBox.hgrow="ALWAYS" styleClass="stock-field-group">
+                                    <children>
+                                        <Label text="Stok Awal" styleClass="stock-field-label"/>
+                                        <HBox fx:id="openingStockInputWrap" alignment="CENTER_LEFT"
+                                              styleClass="stock-input-wrap">
+                                            <children>
+                                                <TextField fx:id="openingStockField" promptText="Contoh: 20"
+                                                           styleClass="stock-text-field"
+                                                           HBox.hgrow="ALWAYS"/>
+                                                <Label text="pcs" styleClass="stock-unit-label"/>
+                                            </children>
+                                        </HBox>
+                                        <Label fx:id="openingStockError" visible="false" managed="false"
+                                               styleClass="stock-field-error"/>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </HBox>
+                        <HBox spacing="8.0" alignment="CENTER_LEFT" styleClass="stock-preview">
+                            <children>
+                                <Label text="ⓘ" styleClass="stock-preview-icon"/>
+                                <Label fx:id="newProductPreview"
+                                       text="Barang baru akan ditambahkan ke daftar barang."
+                                       wrapText="true" HBox.hgrow="ALWAYS"
+                                       styleClass="stock-preview-text"/>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <children>
+                        <Label fx:id="serviceMessageLabel" visible="false" managed="false"
+                               wrapText="true" HBox.hgrow="ALWAYS"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="saveButton" text="Simpan Barang Masuk"
+                                onAction="#saveStock" styleClass="stock-save-button"/>
+                    </children>
+                </HBox>
+            </children>
+            <padding>
+                <Insets top="17.0" right="17.0" bottom="14.0" left="17.0"/>
+            </padding>
+        </VBox>
+        <VBox spacing="10.0" styleClass="stock-history-card" VBox.vgrow="ALWAYS">
+            <children>
+                <VBox spacing="3.0">
+                    <children>
+                        <Label text="Riwayat Barang Masuk" styleClass="stock-section-title"/>
+                        <Label text="Tiga pencatatan barang masuk terakhir."
+                               styleClass="stock-history-hint"/>
+                    </children>
+                </VBox>
+                <TableView fx:id="historyTable" prefHeight="158.0" minHeight="132.0"
+                           placeholder="Belum ada riwayat barang masuk."
+                           styleClass="stock-history-table">
+                    <columns>
+                        <TableColumn fx:id="dateColumn" text="Tanggal" prefWidth="155.0"/>
+                        <TableColumn fx:id="productColumn" text="Kode / Nama Barang"
+                                     prefWidth="300.0"/>
+                        <TableColumn fx:id="quantityColumn" text="Jumlah Masuk" prefWidth="145.0"/>
+                        <TableColumn fx:id="typeColumn" text="Keterangan" prefWidth="126.0"/>
+                    </columns>
+                </TableView>
+            </children>
+            <padding>
+                <Insets top="16.0" right="16.0" bottom="14.0" left="16.0"/>
+            </padding>
+        </VBox>
+    </children>
+</VBox>
