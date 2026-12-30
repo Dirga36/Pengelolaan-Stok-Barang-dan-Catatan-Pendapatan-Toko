@@ -4,12 +4,16 @@ import com.aplikasi_pengelolaan_dan_pencatatan.model.OrderStatus;
 import com.aplikasi_pengelolaan_dan_pencatatan.service.OrderService;
 import com.aplikasi_pengelolaan_dan_pencatatan.util.IndonesianFormat;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
+import javafx.scene.Parent;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 
+import java.io.IOException;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -47,15 +51,28 @@ public class MainController {
     @FXML
     private void initialize() {
         dateLabel.setText(IndonesianFormat.formatTanggal(LocalDate.now()));
-        showPage("Ringkasan", "Ringkasan Toko",
-                "Ringkasan kegiatan toko akan ditampilkan di sini.", overviewButton);
-        refreshSidebarBadge();
+        showOverview();
     }
 
     @FXML
     private void showOverview() {
-        showPage("Ringkasan", "Ringkasan Toko",
-                "Ringkasan kegiatan toko akan ditampilkan di sini.", overviewButton);
+        breadcrumbLabel.setText("Ringkasan");
+        setActiveButton(overviewButton);
+        try {
+            FXMLLoader loader = new FXMLLoader(MainController.class.getResource("DashboardView.fxml"));
+            Parent dashboard = loader.load();
+            DashboardController dashboardController = loader.getController();
+            dashboardController.setNavigationActions(
+                    this::showStock,
+                    this::showOrders,
+                    this::showPayments,
+                    this::showIncome,
+                    this::updatePaymentBadge);
+            contentHost.getChildren().setAll(dashboard);
+            dashboardController.refresh();
+        } catch (IOException exception) {
+            showDashboardError();
+        }
     }
 
     @FXML
@@ -84,10 +101,23 @@ public class MainController {
 
     public void refreshSidebarBadge() {
         int pendingPayments = orderService.listOrders(OrderStatus.MENUNGGU_PEMBAYARAN).size();
+        updatePaymentBadge(pendingPayments);
+    }
+
+    private void updatePaymentBadge(int pendingPayments) {
         paymentBadge.setText(Integer.toString(pendingPayments));
         boolean hasPendingPayments = pendingPayments > 0;
         paymentBadge.setVisible(hasPendingPayments);
         paymentBadge.setManaged(hasPendingPayments);
+    }
+
+    private void showDashboardError() {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Ringkasan Toko");
+        alert.setHeaderText("Layar ringkasan tidak dapat dibuka");
+        alert.setContentText(
+                "Silakan tutup dan buka kembali aplikasi. Jika masalah berlanjut, hubungi pengelola aplikasi.");
+        alert.showAndWait();
     }
 
     private void showPage(String breadcrumb, String title, String description, Button activeButton) {

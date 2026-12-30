@@ -192,3 +192,143 @@
     -fx-font-size: 12px;
     -fx-text-fill: #516971;
 }
+
+.dashboard-content {
+    -fx-spacing: 18px;
+}
+
+.dashboard-card-row {
+    -fx-fill-height: true;
+}
+
+.metric-card,
+.quick-card,
+.activity-card {
+    -fx-background-color: white;
+    -fx-background-radius: 11px;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 11px;
+    -fx-border-width: 1px;
+}
+
+.metric-card {
+    -fx-padding: 15px 16px;
+    -fx-min-height: 126px;
+}
+
+.income-card {
+    -fx-border-color: #b7dcd5;
+}
+
+.paid-card {
+    -fx-border-color: #c6d9e8;
+}
+
+.pending-card {
+    -fx-border-color: #f0dfb8;
+}
+
+.metric-icon,
+.quick-icon {
+    -fx-alignment: center;
+    -fx-background-radius: 8px;
+    -fx-pref-width: 34px;
+    -fx-pref-height: 34px;
+    -fx-min-width: 34px;
+    -fx-min-height: 34px;
+}
+
+.income-icon,
+.stock-quick-icon {
+    -fx-background-color: #e1f2ed;
+}
+
+.paid-icon,
+.order-quick-icon,
+.report-quick-icon {
+    -fx-background-color: #e7eff6;
+}
+
+.pending-icon,
+.payment-quick-icon {
+    -fx-background-color: #fff3da;
+}
+
+.metric-label {
+    -fx-font-size: 11px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #526873;
+}
+
+.metric-value {
+    -fx-font-size: 23px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0f4c5c;
+}
+
+.metric-caption,
+.quick-caption,
+.section-hint {
+    -fx-font-size: 10px;
+    -fx-text-fill: #71838a;
+}
+
+.section-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0f4c5c;
+}
+
+.quick-card {
+    -fx-alignment: center-left;
+    -fx-background-insets: 0;
+    -fx-padding: 14px;
+    -fx-cursor: hand;
+    -fx-min-height: 108px;
+}
+
+.quick-card:hover {
+    -fx-background-color: #f8fbfc;
+    -fx-border-color: #a9cad0;
+}
+
+.quick-title {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #174b58;
+}
+
+.activity-card {
+    -fx-border-color: #e2e8f0;
+}
+
+.activity-table {
+    -fx-background-color: transparent;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 7px;
+    -fx-background-radius: 7px;
+}
+
+.activity-table .column-header-background {
+    -fx-background-color: #f6f9fa;
+    -fx-background-radius: 7px 7px 0 0;
+}
+
+.activity-table .column-header {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent #e2e8f0 transparent;
+    -fx-padding: 8px 10px;
+}
+
+.activity-table .column-header .label {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #526873;
+}
+
+.activity-table .table-cell {
+    -fx-font-size: 11px;
+    -fx-text-fill: #344f58;
+    -fx-padding: 8px 10px;
+    -fx-border-color: transparent transparent #edf1f3 transparent;
+}
