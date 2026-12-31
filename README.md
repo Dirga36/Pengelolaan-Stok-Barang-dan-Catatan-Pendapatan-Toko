@@ -33,15 +33,25 @@
 - SQLite melalui Xerial SQLite JDBC 3.55.0.0
 - Maven
 
-## Instalasi dan menjalankan
+## Instalasi untuk pengguna Windows
 
-### Prasyarat
+1. Buka [halaman Releases](https://github.com/Dirga36/Pengelolaan-Stok-Barang-dan-Catatan-Pendapatan-Toko/releases/latest) dan unduh `KelolaTokoSetup.exe`.
+2. Jalankan installer dan ikuti petunjuknya.
+3. Buka **Kelola Toko** dari shortcut Start Menu.
+
+Installer menyertakan runtime Java yang dibutuhkan. Pengguna tidak perlu memasang Java, JDK, ataupun Maven.
+
+Database disimpan di `%LOCALAPPDATA%\KelolaToko\database.db` (umumnya `C:\Users\<nama-pengguna>\AppData\Local\KelolaToko\database.db`). Aplikasi membuat direktori tersebut saat pertama kali tersambung ke database. Prioritas lokasi kustom adalah properti Java `app.database.path`, lalu variabel lingkungan `APP_DATABASE_PATH`, kemudian lokasi default tersebut. Jika `LOCALAPPDATA` tidak tersedia dan tidak ada override, aplikasi berhenti dengan pesan yang jelas.
+
+Uninstall menghapus berkas aplikasi, tetapi **tidak menghapus database atau data toko** di `%LOCALAPPDATA%\KelolaToko`. Salin atau hapus folder data itu secara manual hanya jika memang ingin menghapus data. Jika memperbarui dari versi lama yang memakai `database.db` di direktori kerja aplikasi, tutup aplikasi dan salin database lama ke lokasi baru sebelum menjalankan versi baru.
+
+## Menjalankan dari source
+
+### Prasyarat pengembangan
 
 - Windows
 - JDK 25 (pastikan `java` dan `jpackage` tersedia di `PATH`)
 - Maven 3.9 atau lebih baru
-
-### Clone dan jalankan untuk debug
 
 ```powershell
 git clone <URL-repositori> demo
@@ -49,32 +59,40 @@ cd demo
 mvn clean javafx:run
 ```
 
-`javafx:run` mengunduh dependensi yang diperlukan melalui Maven, membangun aplikasi, lalu menjalankannya agar dapat diuji atau di-debug. Untuk debugging dari VS Code, buka folder hasil clone dan gunakan ekstensi Java; proyek ini menyediakan konfigurasi build Maven standar.
+`javafx:run` mengunduh dependensi melalui Maven, membangun aplikasi, lalu menjalankannya agar dapat diuji atau di-debug. Untuk debugging dari VS Code, buka folder hasil clone dan gunakan ekstensi Java.
 
-### Database
+### Database saat menjalankan dari source
 
-SQLite membuat skema secara otomatis saat aplikasi pertama kali dijalankan. Secara default, file database `database.db` dibuat di direktori kerja saat ini. Untuk memilih lokasi lain, atur variabel lingkungan `APP_DATABASE_PATH` sebelum menjalankan aplikasi:
+SQLite membuat skema secara otomatis saat aplikasi pertama kali dijalankan. Untuk memilih lokasi selain `%LOCALAPPDATA%\KelolaToko\database.db`, atur variabel lingkungan sebelum menjalankan aplikasi:
 
 ```powershell
 $env:APP_DATABASE_PATH = "C:\data\kelola-toko.db"
 mvn clean javafx:run
 ```
 
-### Build JAR dan aplikasi Windows
+Properti Java `-Dapp.database.path=<jalur>` dapat dipakai sebagai override dengan prioritas tertinggi.
 
-Dari direktori root proyek, jalankan perintah berikut di PowerShell:
+## Build image aplikasi dan installer Windows
+
+Pastikan JDK 25, Maven, dan berkas `icon.ico` tersedia. Dari direktori root proyek, buat image aplikasi beserta pemberitahuan dan teks lisensi:
 
 ```powershell
-mvn clean package dependency:copy-dependencies "-DincludeScope=runtime" "-DoutputDirectory=target\jpackage"
-
-Copy-Item target\demo-1.0.0.jar target\jpackage\
-
-jpackage --type app-image --name Demo --dest dist `
-  --module-path target\jpackage `
-  --module com.aplikasi_pengelolaan_dan_pencatatan/com.aplikasi_pengelolaan_dan_pencatatan.App
+.\build-windows.ps1
 ```
 
-Image aplikasi hasil build berada di `dist\Demo`. Distribusi ini ditujukan untuk Windows dan membutuhkan JDK 25 saat proses build.
+Image hasil build berada di `dist\Kelola Toko`. Untuk membuat installer Inno Setup, pasang Inno Setup lalu jalankan:
+
+```powershell
+ISCC.exe script.iss
+```
+
+Installer dibuat sebagai `dist-installer\KelolaTokoSetup.exe`. Folder data pengguna tidak termasuk dalam aturan uninstall. `AppId` installer dipertahankan sebagai `DemoApp` agar instalasi versi berikutnya dikenali sebagai upgrade.
+
+Build mengemas pemberitahuan dan teks lisensi dependensi di `dist\Kelola Toko\licenses`; installer menyertakannya bersama aplikasi. Rinciannya ada di [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt). JavaFX 27.0.1.1 menggunakan GPL versi 2 dengan Classpath Exception; Xerial SQLite JDBC 3.55.0.0 menggunakan Apache License 2.0 dan menyertakan lisensi SQLite JDBC lama, sedangkan mesin SQLite sendiri berada di domain publik.
+
+### Penandatanganan dan SmartScreen
+
+Installer ini tidak ditandatangani dengan sertifikat penerbit. Untuk distribusi publik, tandatangani installer dan executable aplikasi bila sesuai menggunakan sertifikat Authenticode yang tepercaya, sertakan timestamp RFC 3161, dan lindungi kunci privat (idealnya di penyimpanan perangkat keras atau layanan penandatanganan). Penandatanganan membantu menunjukkan penerbit dan integritas berkas, tetapi tidak menjamin peringatan Microsoft Defender SmartScreen langsung hilang.
 
 ## Struktur proyek
 

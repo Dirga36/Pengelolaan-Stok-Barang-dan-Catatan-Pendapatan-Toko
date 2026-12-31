@@ -1,17 +1,19 @@
 [Setup]
 AppId=DemoApp
-AppName=Demo
+AppName=Kelola Toko
 AppVersion=1.0.0
-DefaultDirName={autopf}\Demo
-DefaultGroupName=Demo
+DefaultDirName={autopf}\Kelola Toko
+DefaultGroupName=Kelola Toko
 OutputDir=dist-installer
-OutputBaseFilename=DemoSetup
+OutputBaseFilename=KelolaTokoSetup
 ArchitecturesInstallIn64BitMode=x64
 Compression=lzma
 SolidCompression=yes
+SetupIconFile=icon.ico
+UninstallDisplayIcon={app}\Kelola Toko.exe
 
 [Files]
-Source: "dist\Demo\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs
+Source: "dist\Kelola Toko\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{autoprograms}\Demo"; Filename: "{app}\Demo.exe"
+Name: "{autoprograms}\Kelola Toko"; Filename: "{app}\Kelola Toko.exe"; IconFilename: "{app}\Kelola Toko.exe"

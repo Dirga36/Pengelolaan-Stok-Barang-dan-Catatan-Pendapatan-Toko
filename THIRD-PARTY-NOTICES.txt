@@ -1,0 +1,18 @@
+Third-party software included with Kelola Toko
+==============================================
+
+This distribution includes the following third-party software:
+
+OpenJFX JavaFX Controls and FXML 27.0.1.1
+  License: GNU General Public License, version 2, with the Classpath Exception.
+  Full license text: licenses\GPL-2.0-with-Classpath-Exception.txt
+
+Xerial SQLite JDBC 3.55.0.0
+  License: Apache License 2.0.
+  Full license text: licenses\Apache-2.0.txt
+  The JDBC archive also includes the legacy SQLite JDBC license text:
+  licenses\SQLite-JDBC-LICENSE.zentus.txt
+
+SQLite native library
+  SQLite is dedicated to the public domain by its authors.
+  Information: https://www.sqlite.org/copyright.html

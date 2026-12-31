@@ -29,7 +29,12 @@ public final class Database {
             configuredPath = System.getenv("APP_DATABASE_PATH");
         }
         if (configuredPath == null || configuredPath.isBlank()) {
-            configuredPath = "database.db";
+            String localAppData = System.getenv("LOCALAPPDATA");
+            if (localAppData == null || localAppData.isBlank()) {
+                throw new IllegalStateException(
+                        "LOCALAPPDATA tidak tersedia. Atur app.database.path atau APP_DATABASE_PATH.");
+            }
+            return Path.of(localAppData, "KelolaToko", "database.db").toAbsolutePath();
         }
         return Path.of(configuredPath).toAbsolutePath();
     }
